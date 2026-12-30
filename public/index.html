@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cloudflare 練習ページ</title>
+  <style>
+    body {
+      max-width: 34rem;
+      margin: 0 auto;
+      padding: 3rem 1.25rem;
+      font-family: "Yu Gothic UI", "Hiragino Sans", sans-serif;
+      line-height: 1.8;
+      color: #1f2933;
+      background: #fff;
+    }
+    h1 { font-size: 1.6rem; line-height: 1.4; }
+    button {
+      padding: .7rem 1.4rem;
+      font: inherit;
+      font-weight: 600;
+      color: #fff;
+      background: #1d4f91;
+      border: 0;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #163d70; }
+    button:focus-visible { outline: 3px solid #f2a33a; outline-offset: 2px; }
+    button:disabled { opacity: .6; cursor: wait; }
+    #answer { min-height: 3.6em; margin-top: 1.5rem; white-space: pre-line; }
+  </style>
+</head>
+<body>
+  <h1>Cloudflareの練習ページ</h1>
+  <p>ボタンを押すと、Cloudflareのプログラムが、今の時刻と、返事をした拠点を答えます。</p>
+  <button id="ask" type="button">聞いてみる</button>
+  <p id="answer" role="status"></p>
+
+  <script>
+    const button = document.getElementById("ask");
+    const answer = document.getElementById("answer");
+    const places = { NRT: "東京", KIX: "大阪" };
+
+    button.addEventListener("click", async () => {
+      button.disabled = true;
+      answer.textContent = "聞いています…";
+      try {
+        const res = await fetch("/api/hello");
+        if (!res.ok) throw new Error(res.status);
+        const { time, place } = await res.json();
+        const name = places[place] ? `${places[place]}（${place}）` : place;
+        answer.textContent = `時刻：${time}\n拠点：${name}`;
+      } catch {
+        answer.textContent = "返事がありませんでした。少し待って、もう一度押してください。";
+      } finally {
+        button.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

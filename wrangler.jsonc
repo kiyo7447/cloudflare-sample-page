@@ -1,0 +1,16 @@
+{
+  // Cloudflare に公開するときの設定
+  "$schema": "node_modules/wrangler/config-schema.json",
+
+  // 公開URLの一部になる名前（https://renshu-page.<アカウント名>.workers.dev）
+  "name": "renshu-page",
+
+  // サーバー側のプログラム（Workers）
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+
+  // 画面のファイル（静的アセット）を置くフォルダ
+  "assets": {
+    "directory": "./public"
+  }
+}
